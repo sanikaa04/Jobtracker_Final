@@ -1,0 +1,34 @@
+
+<%- include('partials/header') %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to Your Dashboard</h1>
+
+    <form action="/jobs/add" method="POST">
+        <h2>Add a New Job</h2>
+        <input type="text" name="title" placeholder="Job Title" required>
+        <input type="text" name="company" placeholder="Company Name" required>
+        <input type="text" name="status" placeholder="Status (e.g., Applied)" required>
+        <button type="submit">Add Job</button>
+    </form>
+
+    <h2>Your Jobs</h2>
+    <ul>
+        <% if (jobs.length === 0) { %>
+            <li>No jobs added yet.</li>
+        <% } else { %>
+            <% jobs.forEach(job => { %>
+                <li><strong><%= job.title %></strong> at <%= job.company %> — <%= job.status %></li>
+            <% }) %>
+        <% } %>
+    </ul>
+
+    <p><a href="/logout">Logout</a></p>
+</body>
+</html>
+
+<%- include('partials/footer') %>
